@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Setup Trip Members</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="app-header">
+      <h1>Trip Expense Splitter</h1>
+      <p class="subtitle">Add the people joining this trip.</p>
+    </header>
+
+    <section class="panel" aria-labelledby="setup-heading">
+      <h2 id="setup-heading">Who is on this trip?</h2>
+      <form id="member-form" class="expense-form">
+        <div class="inline-form-row">
+          <input type="text" id="member-input" placeholder="Enter member name..." required>
+          <button type="submit" class="btn btn-ghost">Add Person</button>
+        </div>
+        <p id="setup-error" class="error-text" role="alert" hidden></p>
+      </form>
+
+      <ul id="member-list" class="stack-list"></ul>
+
+      <div class="form-actions">
+        <button type="button" id="start-btn" class="btn btn-primary">
+          Continue to Expenses &rarr;
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="scripts/setup.js"></script>
+</body>
+</html>

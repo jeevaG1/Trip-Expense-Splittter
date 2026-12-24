@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trip Expense Splitter</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="app-header">
+      <h1>Trip Expense Splitter</h1>
+      <p class="subtitle">Track shared bills and direct settlements.</p>
+    </header>
+
+    <section class="panel" aria-labelledby="add-expense-heading">
+      <h2 id="add-expense-heading">Add Expense</h2>
+      <form id="expense-form" class="expense-form">
+        <div class="form-row">
+          <label class="field">
+            <span>Item / Description</span>
+            <input type="text" id="item-input" name="item" placeholder="Hotel rooms, snacks..." required>
+          </label>
+          <label class="field">
+            <span>Amount (₹)</span>
+            <input type="number" id="amount-input" name="amount" min="0.01" step="0.01" placeholder="0.00" required>
+          </label>
+        </div>
+
+        <div class="form-row">
+          <label class="field">
+            <span>Paid By</span>
+            <select id="payer-select" name="payer" required></select>
+          </label>
+
+          <fieldset class="field split-group">
+            <legend>Split Between</legend>
+            <div id="split-checkboxes" class="checkbox-row"></div>
+          </fieldset>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Add Expense</button>
+          <button type="button" id="edit-members-btn" class="btn btn-ghost">&larr; Edit Members</button>
+          <button type="button" id="reset-btn" class="btn btn-ghost">Reset Data</button>
+        </div>
+        <p id="form-error" class="error-text" role="alert" hidden></p>
+      </form>
+    </section>
+
+    <div class="grid">
+      <section class="panel" aria-labelledby="expenses-heading">
+        <div class="panel-head">
+          <h2 id="expenses-heading">Expenses</h2>
+          <span id="total-spend" class="badge">Total: ₹0.00</span>
+        </div>
+        <ul id="expense-list" class="stack-list"></ul>
+      </section>
+
+      <div class="stack-col">
+        <section class="panel" aria-labelledby="balances-heading">
+          <h2 id="balances-heading">Net Balances</h2>
+          <ul id="balance-list" class="stack-list"></ul>
+        </section>
+
+        <section class="panel" aria-labelledby="settlements-heading">
+          <h2 id="settlements-heading">Settle Up</h2>
+          <ul id="settlement-list" class="stack-list"></ul>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script type="module" src="scripts/splitter.js"></script>
+</body>
+</html>
+
+
+
