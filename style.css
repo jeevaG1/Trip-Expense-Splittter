@@ -244,3 +244,52 @@ select:focus {
   color: var(--text);
   border-color: var(--muted);
 }
+
+
+@media print {
+  @page {
+    margin: 12mm;
+  }
+
+  section[aria-labelledby="add-expense-heading"],
+  #expense-list button,
+  #export-pdf-btn {
+    display: none !important;
+  }
+
+  body {
+    background: #ffffff;
+    padding: 0;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    align-items: stretch;
+  }
+
+  .stack-col {
+    display: contents;
+  }
+
+  section[aria-labelledby="balances-heading"] {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  section[aria-labelledby="settlements-heading"] {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  section[aria-labelledby="expenses-heading"] {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  .panel {
+    border: 1px solid #cbd5e1;
+    break-inside: avoid;
+  }
+}

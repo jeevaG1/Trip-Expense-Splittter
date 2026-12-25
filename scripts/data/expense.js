@@ -14,6 +14,12 @@ export function resetStorage(){
     balanceSheet = {};
 }
 
+export function removeExpense(index) {
+  expenses.splice(index, 1);
+  saveToStorage('expenses', expenses);
+  balanceCalc();
+}
+
 export function addExpense(data){
     expenses.push(data);
     saveToStorage('expenses',expenses);     
@@ -45,11 +51,22 @@ export function balanceCalc(){
 
 
 export function getExpense(){
+    if (expenses.length === 0) {
+        return '<li><span>No expenses added yet.</span></li>';
+    }
     let expenseHTML = "";
-    expenses.forEach((expense) => {
+    expenses.forEach((expense,index) => {
         expenseHTML += `<li>
-        <span>${expense.item}</span>
-        <span>₹${(Math.round(expense.amount)/100).toFixed(2)}</span>
+        <div>
+            <strong>${expense.item}</strong>
+            <small style="display: block; color var(--muted);">
+                Paid by ${expense.payer} &bull; Split: ${expense.splitBetween.join(', ')}
+            </small>
+        </div>
+        <div style="display: flex; align-items: center; gap: 0.6rem">
+            <span>&#8377;${(Math.round(expense.amount)/100).toFixed(2)}</span>
+            <button type="button" class="btn btn-ghost" data-index="${index}" style="padding: 0.2rem 0.55rem;">&times;</button>
+        </div>        
     </li>`;    
     });
 

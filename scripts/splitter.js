@@ -1,4 +1,4 @@
-import { addExpense, expenses, getExpense, resetStorage,balanceSheet,getBalance, balanceCalc, getSetteled } from "./data/expense.js";
+import { addExpense, expenses, getExpense, resetStorage,balanceSheet,getBalance, balanceCalc, getSetteled, removeExpense } from "./data/expense.js";
 import { formatName, members } from "./data/members.js";
 
 if (members.length < 2) {
@@ -63,6 +63,19 @@ document.getElementById('reset-btn')
         resetStorage();
         renderPage();
     }); 
+
+document.getElementById('export-pdf-btn').addEventListener('click', () => {
+  window.print();
+});
+
+document.getElementById('expense-list').addEventListener('click', (event) => {
+    const index = event.target.dataset.index;
+    if(index !== undefined){
+        removeExpense(index);
+        renderPage();
+    }
+    
+});
 
 
 function renderPage(){
